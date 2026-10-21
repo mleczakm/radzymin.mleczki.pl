@@ -84,7 +84,7 @@ final class RateLimiter
     {
         $expired = [];
         foreach ($this->table as $key => $row) {
-            if (!is_array($row) || ($now - (int) $row['window_start']) <= self::WINDOW_SECONDS) {
+            if (!is_string($key) || !is_array($row) || ($now - (int) $row['window_start']) <= self::WINDOW_SECONDS) {
                 continue;
             }
 
