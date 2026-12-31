@@ -16,7 +16,7 @@ RUN chmod +x /usr/local/bin/install-php-extensions \
 
 RUN apk add --no-cache sqlite-libs \
     && apk add --no-cache --virtual .swoole-build-deps $PHPIZE_DEPS linux-headers openssl-dev sqlite-dev \
-    && CPPFLAGS="-DHAVE_FUTEX" pecl install --configureoptions 'enable-sockets="yes" enable-swoole-sqlite="yes" enable-iouring="no" enable-brotli="no"' swoole \
+    && CPPFLAGS="-DHAVE_FUTEX" pecl install --configureoptions 'enable-sockets="yes" enable-swoole-sqlite="yes" enable-iouring="no" enable-brotli="no"' swoole-6.3.3 \
     && docker-php-ext-enable swoole \
     && apk del .swoole-build-deps
 
